@@ -6,7 +6,9 @@ import Chat from "./pages/chat";
 import { useChatMessages } from "./hooks/useChatMessages.js";
 import useAutoScroll from "./hooks/useAutoScroll.js";
 
-const socket = io.connect("http://localhost:8000");
+const socket = io.connect(import.meta.env.BACKEND_URL || "http://localhost:8000", {
+  withCredentials: true,
+});
 
 const App = () => {
   const [username, setUsername] = useState("");
